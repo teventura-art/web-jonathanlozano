@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros — Jonathan Lozano Pintor Decorador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #C8410A; --primary-dark: #A33408;
+      --dark: #1A1A1A; --dark-2: #2C2C2C;
+      --gray: #6B6B6B; --light: #F7F5F2; --white: #FFFFFF;
+      --font-heading: 'Playfair Display', serif; --font-body: 'Outfit', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--dark); background: var(--white); }
+
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(26,26,26,0.97); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 72px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .logo img { height: 44px; }
+    nav { display: flex; align-items: center; gap: 2rem; }
+    nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    nav a:hover, nav a.active { color: var(--primary); }
+    .header-tel { background: var(--primary); color: var(--white); padding: 0.5rem 1.2rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; }
+
+    .page-hero { background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%); padding: 140px 5% 80px; text-align: center; }
+    .section-label { display: inline-block; color: var(--primary); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .page-hero h1 { font-family: var(--font-heading); color: var(--white); font-size: clamp(2rem, 5vw, 3.5rem); }
+    .page-hero p { color: rgba(255,255,255,0.7); font-size: 1.05rem; margin-top: 1rem; }
+
+    section { padding: 80px 5%; }
+    .section-title { font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--dark); margin-bottom: 1rem; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img img { width: 100%; border-radius: 16px; object-fit: cover; max-height: 480px; }
+    .about-text .section-label { display: block; }
+    .about-text p { color: var(--gray); line-height: 1.8; font-size: 1rem; margin-bottom: 1.2rem; }
+    .about-text p strong { color: var(--dark); }
+
+    .values-bg { background: var(--light); }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .value-card { background: var(--white); padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 2px 16px rgba(0,0,0,0.05); }
+    .value-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .value-card h3 { font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .value-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.65; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 2rem; text-align: center; background: var(--dark); padding: 60px 5%; border-radius: 16px; }
+    .stat-num { font-family: var(--font-heading); font-size: 2.8rem; color: var(--primary); font-weight: 700; }
+    .stat-label { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 0.3rem; }
+
+    .cta-band { background: var(--primary); border-radius: 16px; padding: 3rem 2.5rem; text-align: center; color: var(--white); margin-top: 4rem; }
+    .cta-band h2 { font-family: var(--font-heading); font-size: 2rem; margin-bottom: 0.8rem; }
+    .cta-band p { color: rgba(255,255,255,0.85); margin-bottom: 1.8rem; }
+    .btn-white { background: var(--white); color: var(--primary); padding: 0.85rem 2.2rem; border-radius: 8px; text-decoration: none; font-weight: 700; display: inline-block; margin: 0.3rem; }
+    .btn-ghost { background: transparent; color: var(--white); padding: 0.85rem 2.2rem; border-radius: 8px; text-decoration: none; font-weight: 500; border: 2px solid rgba(255,255,255,0.55); display: inline-block; margin: 0.3rem; }
+
+    footer { background: #111; color: rgba(255,255,255,0.65); padding: 3rem 5%; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; }
+    .footer-logo img { height: 40px; margin-bottom: 1rem; filter: brightness(0) invert(1); }
+    .footer-logo p { font-size: 0.9rem; line-height: 1.7; }
+    .footer-col h4 { color: var(--white); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; font-weight: 600; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.9rem; margin-bottom: 0.5rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--primary); }
+    .footer-bottom { background: #0A0A0A; text-align: center; padding: 1rem 5%; color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      nav .nav-links { display: none; }
+      nav .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 72px; left: 0; right: 0; background: var(--dark-2); padding: 1.5rem 5%; gap: 1rem; }
+      .nav-toggle { display: block; }
+      footer { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><a href="inicio.html"><img src="assets/logo.png" alt="Jonathan Lozano"></a></div>
+  <nav>
+    <div class="nav-links" id="navLinks">
+      <a href="inicio.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="nosotros.html" class="active">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <a href="tel:655952866" class="header-tel">655 952 866</a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="page-hero">
+  <span class="section-label">La empresa</span>
+  <h1>Jonathan Lozano</h1>
+  <p>Pintor Decorador con vocación artística y compromiso con cada proyecto.</p>
+</div>
+
+<section>
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="assets/hero.jpg" alt="Trabajo de pintura decorativa">
+    </div>
+    <div class="about-text">
+      <span class="section-label">Quiénes somos</span>
+      <h2 class="section-title">Bienvenido a Jonathan Lozano, Pintor Decorador</h2>
+      <p>Somos un equipo especializado en pintura decorativa y técnicas artísticas con años de experiencia transformando hogares, locales y espacios comerciales en toda la zona.</p>
+      <p>Nuestra filosofía es sencilla: <strong>tu imaginas, nosotros creamos</strong>. Cada proyecto es único, por eso escuchamos a cada cliente para entender exactamente qué busca y ofrecer la solución más adecuada.</p>
+      <p>Trabajamos con los mejores materiales del mercado y dominamos más de 20 técnicas decorativas distintas, desde la pintura en liso más sencilla hasta los efectos más elaborados y las resinas más avanzadas.</p>
+      <p>Nos encontramos en <strong>Luis Zambrano Blanco, 35</strong>. Puedes contactarnos sin compromiso para cualquier consulta o presupuesto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="values-bg">
+  <div style="text-align:center; margin-bottom: 3rem;">
+    <span class="section-label">Nuestros valores</span>
+    <h2 class="section-title">Lo que nos define</h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">🎨</div>
+      <h3>Creatividad</h3>
+      <p>Cada pared es un lienzo. Aportamos ideas creativas y soluciones visuales que marcan la diferencia.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">⚒️</div>
+      <h3>Calidad</h3>
+      <p>Usamos los mejores productos y técnicas. No nos conformamos con menos que un resultado perfecto.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <h3>Honestidad</h3>
+      <p>Presupuesto claro y sin sorpresas. Decimos lo que vamos a hacer y hacemos lo que decimos.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">⏰</div>
+      <h3>Puntualidad</h3>
+      <p>Respetamos los plazos acordados. Tu tiempo es valioso y lo tratamos como tal.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="stats-row">
+    <div>
+      <div class="stat-num">+15</div>
+      <div class="stat-label">Años de experiencia</div>
+    </div>
+    <div>
+      <div class="stat-num">+20</div>
+      <div class="stat-label">Técnicas dominadas</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Presupuesto gratuito</div>
+    </div>
+    <div>
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Tiempo de respuesta</div>
+    </div>
+  </div>
+  <div class="cta-band">
+    <h2>¿Hablamos de tu proyecto?</h2>
+    <p>Sin compromiso. Te damos presupuesto gratis y te asesoramos sobre qué técnica va mejor con tu espacio.</p>
+    <a href="contacto.html" class="btn-white">Contactar</a>
+    <a href="tel:655952866" class="btn-ghost">655 952 866</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <img src="assets/logo.png" alt="Jonathan Lozano">
+    <p>Pintor Decorador profesional.<br>Luis Zambrano Blanco, 35</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navegación</h4>
+    <a href="inicio.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contacto</h4>
+    <a href="tel:655952866">655 952 866</a>
+    <a href="contacto.html">Pedir presupuesto</a>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Jonathan Lozano — Pintor Decorador. Todos los derechos reservados.</div>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+</script>
+</body>
+</html>
